@@ -13,7 +13,7 @@ export class DateDisplay extends LitElement {
       backgroundcolor: #00284a;
       textalign: center;
       display: flex;
-      bordertop: 1px solid #7daabaa0;
+      border-top: 1px solid #7daabaa0;
     }
     .date-label {
       position: absolute;
