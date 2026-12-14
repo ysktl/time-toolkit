@@ -8,15 +8,16 @@ Since it is built with **lit**, it can be used with any framework.
 
 ### Preview
 
-- [Demo Site](https://github.com/ysktl/time-toolkit/index.html)
+Run `pnpm run storybook` to try every component locally.
+The screenshots below come from the Storybook stories; regenerate them with `pnpm run screenshots`.
 
-![Day](./docs/screenshots/day.jpg)
+![Day](./docs/screenshots/day.png)
 
-![Noon](./docs/screenshots/noon.jpg)
+![Noon](./docs/screenshots/noon.png)
 
-![Evening](./docs/screenshots/evening.jpg)
+![Evening](./docs/screenshots/evening.png)
 
-![Night](./docs/screenshots/night.jpg)
+![Night](./docs/screenshots/night.png)
 
 ### Timetable rotation rule
 
