@@ -11,7 +11,8 @@
     "test": "rstest",
     "test:watch": "rstest --watch",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tests/tsconfig.json"
   },
   "dependencies": {
     "lit": "^3.3.3"
@@ -27,7 +28,8 @@
     "happy-dom": "^20.11.6",
     "typescript": "^6.0.3",
     "storybook": "^10.5.10",
-    "storybook-web-components-rsbuild": "latest",
+    "storybook-web-components-rsbuild": "^3.4.2",
     "@storybook/addon-docs": "^10.5.10"
-  }
+  },
+  "packageManager": "pnpm@12.26.0"
 }

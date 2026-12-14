@@ -1,5 +1,5 @@
 import { LitElement, html, css } from "lit";
-import { customElement, property, state } from "lit/decorators.js";
+import { customElement, property } from "lit/decorators.js";
 import { classMap } from "lit/directives/class-map.js";
 import { styleMap } from "lit/directives/style-map.js";
 import timeTableImage from "../../assets/timetable_250.svg";
@@ -18,13 +18,18 @@ type TimeTableRotation = {
   rotateMode: RotateMode;
 };
 
+// Sorted by startHour descending so the first match is the active rule.
 const rotationRules: TimeTableRotation[] = [
-  { startHour: 0, rotateMode: RotateMode.NIGHT },
-  { startHour: 7, rotateMode: RotateMode.DAY },
-  { startHour: 10, rotateMode: RotateMode.NOON },
-  { startHour: 16, rotateMode: RotateMode.EVENING },
   { startHour: 19, rotateMode: RotateMode.NIGHT },
+  { startHour: 16, rotateMode: RotateMode.EVENING },
+  { startHour: 10, rotateMode: RotateMode.NOON },
+  { startHour: 7, rotateMode: RotateMode.DAY },
+  { startHour: 0, rotateMode: RotateMode.NIGHT },
 ];
+
+const rotateModeAt = (hour: number): RotateMode =>
+  rotationRules.find((rule) => rule.startHour <= hour)?.rotateMode ??
+  RotateMode.NIGHT;
 
 @customElement("time-table")
 export class TimeTable extends LitElement {
@@ -45,21 +50,10 @@ export class TimeTable extends LitElement {
   `;
 
   @property({ type: Number }) currentHour = 0;
-  @state() private rotateMode: RotateMode = RotateMode.DAY;
-
-  override updated(changedProperties: Map<string, unknown>) {
-    if (changedProperties.has("currentHour")) {
-      const initial = rotationRules
-        .slice()
-        .reverse()
-        .find((rule) => rule.startHour <= this.currentHour);
-      this.rotateMode = initial?.rotateMode ?? RotateMode.DAY;
-    }
-  }
 
   override render() {
     const imgStyle = {
-      transform: `rotate(${this.rotateMode * 90}deg)`,
+      transform: `rotate(${rotateModeAt(this.currentHour) * 90}deg)`,
     };
 
     return html`

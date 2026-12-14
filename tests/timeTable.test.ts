@@ -22,7 +22,6 @@ const getRotateDeg = () => {
 const setHour = async (hour: number) => {
   el.currentHour = hour;
   await el.updateComplete;
-  await el.updateComplete;
 };
 
 test('hour 8 → DAY (0deg)', async () => {
@@ -48,4 +47,14 @@ test('hour 19 → NIGHT (270deg)', async () => {
 test('hour 0 → NIGHT (270deg)', async () => {
   await setHour(0);
   expect(getRotateDeg()).toBe('rotate(270deg)');
+});
+
+test('hour 6 → NIGHT (270deg), just before DAY starts', async () => {
+  await setHour(6);
+  expect(getRotateDeg()).toBe('rotate(270deg)');
+});
+
+test('hour 7 → DAY (0deg)', async () => {
+  await setHour(7);
+  expect(getRotateDeg()).toBe('rotate(0deg)');
 });

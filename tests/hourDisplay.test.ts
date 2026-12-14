@@ -32,6 +32,14 @@ test('hour 0 → "00"', async () => {
   expect(el.shadowRoot!.querySelector('.hour-about')!.textContent).toBe('00');
 });
 
-test('shows AM label', async () => {
+test('hour 11 → AM label', async () => {
+  el.currentHour = 11;
+  await el.updateComplete;
   expect(el.shadowRoot!.querySelector('.hour-label')!.textContent).toBe('AM');
+});
+
+test('hour 12 → PM label', async () => {
+  el.currentHour = 12;
+  await el.updateComplete;
+  expect(el.shadowRoot!.querySelector('.hour-label')!.textContent).toBe('PM');
 });

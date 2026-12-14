@@ -6,6 +6,9 @@ export default defineConfig({
     template: "./src/index.html",
     title: "time-toolkit",
   },
+  performance: {
+    buildCache: true,
+  },
   source: {
     decorators: {
       version: "legacy",

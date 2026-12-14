@@ -1,5 +1,5 @@
 import { LitElement, html, css } from "lit";
-import { customElement } from "lit/decorators.js";
+import { customElement, state } from "lit/decorators.js";
 import { classMap } from "lit/directives/class-map.js";
 import "./components/timeTable";
 import "./components/hourDisplay";
@@ -32,8 +32,24 @@ export class TimeToolkit extends LitElement {
     }
   `;
 
+  @state() private currentDate = new Date();
+  private timerId?: ReturnType<typeof setInterval>;
+
+  override connectedCallback() {
+    super.connectedCallback();
+    this.currentDate = new Date();
+    this.timerId = setInterval(() => {
+      this.currentDate = new Date();
+    }, 60_000);
+  }
+
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    clearInterval(this.timerId);
+  }
+
   override render() {
-    const currentDate = new Date();
+    const { currentDate } = this;
     const currentHour = currentDate.getHours();
 
     return html`
