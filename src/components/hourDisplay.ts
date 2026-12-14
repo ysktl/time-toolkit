@@ -10,8 +10,8 @@ export class HourDisplay extends LitElement {
     }
     .hour-display {
       color: #99d5ea;
-      backgroundcolor: #00284a;
-      textalign: center;
+      background-color: #00284a;
+      text-align: center;
     }
     .hour-label {
       position: absolute;
@@ -30,12 +30,12 @@ export class HourDisplay extends LitElement {
   @property({ type: Number }) currentHour = 0;
 
   override render() {
-    const dividHour = this.currentHour % 12;
-    const formattedHour = String(dividHour).padStart(2, "0");
+    const meridiem = this.currentHour < 12 ? "AM" : "PM";
+    const formattedHour = String(this.currentHour % 12).padStart(2, "0");
 
     return html`
       <div class=${classMap({ "hour-display": true })}>
-        <span class=${classMap({ "hour-label": true })}>AM</span>
+        <span class=${classMap({ "hour-label": true })}>${meridiem}</span>
         <span class=${classMap({ "hour-about": true })}>${formattedHour}</span>
       </div>
     `;

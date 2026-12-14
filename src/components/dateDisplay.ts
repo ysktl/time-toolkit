@@ -10,8 +10,8 @@ export class DateDisplay extends LitElement {
     }
     .date-display {
       color: #99d5ea;
-      backgroundcolor: #00284a;
-      textalign: center;
+      background-color: #00284a;
+      text-align: center;
       display: flex;
       border-top: 1px solid #7daabaa0;
     }

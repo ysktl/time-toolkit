@@ -1,5 +1,5 @@
 import { LitElement, html, css } from "lit";
-import { customElement } from "lit/decorators.js";
+import { customElement, property, state } from "lit/decorators.js";
 import { classMap } from "lit/directives/class-map.js";
 import "./components/timeTable";
 import "./components/hourDisplay";
@@ -32,8 +32,27 @@ export class TimeToolkit extends LitElement {
     }
   `;
 
+  /** Fixed time to display. When unset, the element shows the live clock. */
+  @property({ attribute: false }) date?: Date;
+
+  @state() private now = new Date();
+  private timerId?: ReturnType<typeof setInterval>;
+
+  override connectedCallback() {
+    super.connectedCallback();
+    this.now = new Date();
+    this.timerId = setInterval(() => {
+      this.now = new Date();
+    }, 60_000);
+  }
+
+  override disconnectedCallback() {
+    super.disconnectedCallback();
+    clearInterval(this.timerId);
+  }
+
   override render() {
-    const currentDate = new Date();
+    const currentDate = this.date ?? this.now;
     const currentHour = currentDate.getHours();
 
     return html`

@@ -11,41 +11,53 @@ beforeEach(async () => {
 });
 
 afterEach(() => {
-  document.body.removeChild(el);
+  el.remove();
 });
 
-const getRotateDeg = () => {
-  const img = el.shadowRoot!.querySelector('img')!;
-  return img.style.transform;
-};
+const img = () => el.shadowRoot!.querySelector('img')!;
 
 const setHour = async (hour: number) => {
   el.currentHour = hour;
   await el.updateComplete;
-  await el.updateComplete;
 };
 
-test('hour 8 → DAY (0deg)', async () => {
+const DAY = 'rotate(0deg)';
+const NOON = 'rotate(90deg)';
+const EVENING = 'rotate(180deg)';
+const NIGHT = 'rotate(270deg)';
+
+// Matches the rotation rule table in README.md.
+const expectedByHour = [
+  NIGHT, NIGHT, NIGHT, NIGHT, NIGHT, NIGHT, NIGHT, // 0-6
+  DAY, DAY, DAY, // 7-9
+  NOON, NOON, NOON, NOON, NOON, NOON, // 10-15
+  EVENING, EVENING, EVENING, // 16-18
+  NIGHT, NIGHT, NIGHT, NIGHT, NIGHT, // 19-23
+];
+
+test('defaults to hour 0 (NIGHT)', () => {
+  expect(el.currentHour).toBe(0);
+  expect(img().style.transform).toBe(NIGHT);
+});
+
+test.each(expectedByHour.map((transform, hour) => ({ hour, transform })))(
+  'hour $hour → $transform',
+  async ({ hour, transform }) => {
+    await setHour(hour);
+    expect(img().style.transform).toBe(transform);
+  },
+);
+
+test('updates the rotation when the hour changes', async () => {
   await setHour(8);
-  expect(getRotateDeg()).toBe('rotate(0deg)');
+  expect(img().style.transform).toBe(DAY);
+  await setHour(17);
+  expect(img().style.transform).toBe(EVENING);
 });
 
-test('hour 10 → NOON (90deg)', async () => {
-  await setHour(10);
-  expect(getRotateDeg()).toBe('rotate(90deg)');
-});
-
-test('hour 16 → EVENING (180deg)', async () => {
-  await setHour(16);
-  expect(getRotateDeg()).toBe('rotate(180deg)');
-});
-
-test('hour 19 → NIGHT (270deg)', async () => {
-  await setHour(19);
-  expect(getRotateDeg()).toBe('rotate(270deg)');
-});
-
-test('hour 0 → NIGHT (270deg)', async () => {
-  await setHour(0);
-  expect(getRotateDeg()).toBe('rotate(270deg)');
+test('renders the dial image with a size and alt text', () => {
+  expect(img().getAttribute('alt')).toBe('time table');
+  expect(img().getAttribute('width')).toBe('250');
+  expect(img().getAttribute('height')).toBe('250');
+  expect(img().getAttribute('src')).toBeTruthy();
 });

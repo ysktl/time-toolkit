@@ -11,7 +11,9 @@
     "test": "rstest",
     "test:watch": "rstest --watch",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tests/tsconfig.json",
+    "screenshots": "storybook build --quiet && node scripts/screenshots.ts"
   },
   "dependencies": {
     "lit": "^3.3.3"
@@ -21,13 +23,15 @@
     "@rslint/core": "^0.8.0",
     "@rstest/adapter-rsbuild": "^0.11.9",
     "@rstest/core": "^0.11.9",
+    "@storybook/addon-docs": "^10.5.10",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^7.0.1",
     "@types/node": "^24.13.3",
     "happy-dom": "^20.11.6",
-    "typescript": "^6.0.3",
+    "playwright": "^1.66.0",
     "storybook": "^10.5.10",
-    "storybook-web-components-rsbuild": "latest",
-    "@storybook/addon-docs": "^10.5.10"
-  }
+    "storybook-web-components-rsbuild": "^3.4.2",
+    "typescript": "^6.0.3"
+  },
+  "packageManager": "pnpm@12.26.0"
 }
