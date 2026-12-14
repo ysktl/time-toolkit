@@ -9,21 +9,24 @@ export class HourDisplay extends LitElement {
       display: block;
     }
     .hour-display {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
       color: #99d5ea;
-      background-color: #00284a;
-      text-align: center;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .hour-text {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
     }
     .hour-label {
-      position: absolute;
-      left: 140px;
-      top: 10px;
-      font-size: 1.5rem;
+      font-size: 24px;
     }
     .hour-about {
-      position: absolute;
-      left: 190px;
-      top: 0px;
-      font-size: 3rem;
+      font-size: 48px;
     }
   `;
 
@@ -35,8 +38,10 @@ export class HourDisplay extends LitElement {
 
     return html`
       <div class=${classMap({ "hour-display": true })}>
-        <span class=${classMap({ "hour-label": true })}>${meridiem}</span>
-        <span class=${classMap({ "hour-about": true })}>${formattedHour}</span>
+        <span class=${classMap({ "hour-text": true })}>
+          <span class=${classMap({ "hour-label": true })}>${meridiem}</span>
+          <span class=${classMap({ "hour-about": true })}>${formattedHour}</span>
+        </span>
       </div>
     `;
   }

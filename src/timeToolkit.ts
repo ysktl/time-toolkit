@@ -21,13 +21,14 @@ export class TimeToolkit extends LitElement {
     }
     .time-toolkit-section {
       display: grid;
-      grid-template-rows: 50% 50%;
-      grid-template-columns: 1fr;
-      align-content: space-around;
-      background-color: #00284a;
-      color: #99d5ea;
+      grid-template-rows: 1fr 1fr;
+      box-sizing: border-box;
       width: 100%;
       height: 100%;
+      /* Keep the text clear of the quarter-circle dial (radius 125px). */
+      padding-left: 125px;
+      background-color: #00284a;
+      color: #99d5ea;
       border: 2px solid #00284e;
     }
   `;

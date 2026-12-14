@@ -9,23 +9,23 @@ export class DateDisplay extends LitElement {
       display: block;
     }
     .date-display {
-      color: #99d5ea;
-      background-color: #00284a;
-      text-align: center;
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-sizing: border-box;
+      height: 100%;
+      color: #99d5ea;
+      line-height: 1;
+      white-space: nowrap;
       border-top: 1px solid #7daabaa0;
     }
     .date-label {
-      position: absolute;
-      left: 160px;
-      top: 65px;
-      font-size: 1.25rem;
+      font-size: 20px;
     }
     .date-about {
-      position: absolute;
-      left: 140px;
-      top: 90px;
-      font-size: 1.2rem;
+      font-size: 19px;
     }
   `;
 
@@ -40,7 +40,6 @@ export class DateDisplay extends LitElement {
     return html`
       <div class=${classMap({ "date-display": true })}>
         <span class=${classMap({ "date-label": true })}>DATE</span>
-        <br />
         <span class=${classMap({ "date-about": true })}>${formattedDate}</span>
       </div>
     `;
