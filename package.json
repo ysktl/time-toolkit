@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "rsbuild build",
+    "build:pages": "rsbuild build && storybook build --quiet -o dist/storybook",
     "dev": "rsbuild",
     "lint": "rslint",
     "preview": "rsbuild preview",

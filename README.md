@@ -8,7 +8,10 @@ Since it is built with **lit**, it can be used with any framework.
 
 ### Preview
 
-Run `pnpm run storybook` to try every component locally.
+- [Demo](https://ysktl.github.io/time-toolkit/): the widget showing the current time
+- [Storybook](https://ysktl.github.io/time-toolkit/storybook/): every component and state
+
+Both are deployed to GitHub Pages from `main`. Run `pnpm run storybook` to try them locally.
 The screenshots below come from the Storybook stories; regenerate them with `pnpm run screenshots`.
 
 ![Day](./docs/screenshots/day.png)
@@ -59,6 +62,7 @@ pnpm run lint
 pnpm run typecheck
 pnpm run test
 pnpm run build
+pnpm run build:pages  # demo + Storybook, as deployed to GitHub Pages
 ```
 
 CI pins every GitHub Action in `.github/workflows/actions.lock`.

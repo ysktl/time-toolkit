@@ -6,6 +6,10 @@ export default defineConfig({
     template: "./src/index.html",
     title: "time-toolkit",
   },
+  output: {
+    // Relative asset URLs, so the demo works under a subpath such as GitHub Pages.
+    assetPrefix: "auto",
+  },
   performance: {
     buildCache: true,
   },
