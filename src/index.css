@@ -4,3 +4,38 @@ body {
   font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
   background-image: linear-gradient(to bottom, #020917, #101725);
 }
+
+.demo-controls {
+  position: absolute;
+  top: 140px;
+  left: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.demo-controls button {
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 14px;
+  color: #99d5ea;
+  background-color: #00284a;
+  border: 1px solid #7daaba;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.demo-controls button:hover {
+  background-color: #003a66;
+}
+
+.demo-controls button:focus-visible {
+  outline: 2px solid #99d5ea;
+  outline-offset: 2px;
+}
+
+.demo-status {
+  font-size: 14px;
+  color: #7daaba;
+}

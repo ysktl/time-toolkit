@@ -37,20 +37,24 @@ export class TimeToolkit extends LitElement {
   @property({ attribute: false }) date?: Date;
 
   @state() private now = new Date();
-  private timerId?: ReturnType<typeof setInterval>;
+  private timerId?: ReturnType<typeof setTimeout>;
 
   override connectedCallback() {
     super.connectedCallback();
-    this.now = new Date();
-    this.timerId = setInterval(() => {
-      this.now = new Date();
-    }, 60_000);
+    this.tick();
   }
 
   override disconnectedCallback() {
     super.disconnectedCallback();
-    clearInterval(this.timerId);
+    clearTimeout(this.timerId);
   }
+
+  /** Refreshes the clock and re-arms itself for the start of the next minute, so hour changes land on time. */
+  private tick = () => {
+    this.now = new Date();
+    const msToNextMinute = 60_000 - (this.now.getTime() % 60_000);
+    this.timerId = setTimeout(this.tick, msToNextMinute);
+  };
 
   override render() {
     const currentDate = this.date ?? this.now;

@@ -8,7 +8,7 @@ Since it is built with **lit**, it can be used with any framework.
 
 ### Preview
 
-- [Demo](https://ysktl.github.io/time-toolkit/): the widget showing the current time
+- [Demo](https://ysktl.github.io/time-toolkit/): the widget showing the current time, with buttons to jump to the next boundary or hour and watch the dial turn
 - [Storybook](https://ysktl.github.io/time-toolkit/storybook/): every component and state
 
 Both are deployed to GitHub Pages from `main`. Run `pnpm run storybook` to try them locally.
@@ -34,7 +34,8 @@ The screenshots below come from the Storybook stories; regenerate them with `pnp
 ## Usage
 
 Import the entry module once, then place the element anywhere in your HTML.
-The component reads the current time itself and refreshes every minute.
+The component reads the current time itself and refreshes at the start of every minute.
+When the hour crosses a boundary in the table above, the dial turns clockwise by a quarter.
 
 ```ts
 import "time-toolkit/src/timeToolkit";
