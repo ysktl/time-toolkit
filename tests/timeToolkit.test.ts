@@ -55,6 +55,22 @@ test('does not refresh before a minute has passed', async () => {
   expect(child<HourDisplay>('hour-display').currentHour).toBe(9);
 });
 
+test('switches the hour exactly on the boundary even when started mid-minute', async () => {
+  el.remove();
+  rs.setSystemTime(new Date(2025, 0, 5, 9, 59, 45, 500));
+  document.body.appendChild(el);
+  await el.updateComplete;
+
+  rs.advanceTimersByTime(14_499);
+  await el.updateComplete;
+  expect(child<TimeTable>('time-table').currentHour).toBe(9);
+
+  rs.advanceTimersByTime(1);
+  await el.updateComplete;
+  expect(child<TimeTable>('time-table').currentHour).toBe(10);
+  expect(rs.getTimerCount()).toBe(1);
+});
+
 test('a fixed date overrides the live clock', async () => {
   el.date = new Date(2024, 11, 31, 20, 0);
   await el.updateComplete;

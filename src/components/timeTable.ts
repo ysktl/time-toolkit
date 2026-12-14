@@ -1,5 +1,6 @@
 import { LitElement, html, css } from "lit";
 import { customElement, property } from "lit/decorators.js";
+import type { PropertyValues } from "lit";
 import { classMap } from "lit/directives/class-map.js";
 import { styleMap } from "lit/directives/style-map.js";
 import timeTableImage from "../../assets/timetable_250.svg";
@@ -27,7 +28,7 @@ const rotationRules: TimeTableRotation[] = [
   { startHour: 0, rotateMode: RotateMode.NIGHT },
 ];
 
-const rotateModeAt = (hour: number): RotateMode =>
+export const rotateModeAt = (hour: number): RotateMode =>
   rotationRules.find((rule) => rule.startHour <= hour)?.rotateMode ??
   RotateMode.NIGHT;
 
@@ -45,16 +46,34 @@ export class TimeTable extends LitElement {
       width: 100%;
     }
     img {
-      transition: transform 0.3s ease;
+      transition: transform 0.6s ease-in-out;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      img {
+        transition: none;
+      }
     }
   `;
 
   @property({ type: Number }) currentHour = 0;
 
+  /**
+   * Accumulated angle in degrees. It only ever grows, so crossing a boundary
+   * always turns the dial clockwise (NIGHT → DAY goes 270° → 360°, not back to 0°).
+   */
+  private rotation?: number;
+
+  override willUpdate(changed: PropertyValues<this>) {
+    if (!changed.has("currentHour")) return;
+    const target = rotateModeAt(this.currentHour) * 90;
+    this.rotation =
+      this.rotation === undefined
+        ? target
+        : this.rotation + ((((target - this.rotation) % 360) + 360) % 360);
+  }
+
   override render() {
-    const imgStyle = {
-      transform: `rotate(${rotateModeAt(this.currentHour) * 90}deg)`,
-    };
+    const imgStyle = { transform: `rotate(${this.rotation}deg)` };
 
     return html`
       <i class=${classMap({ "time-table-style": true })}>

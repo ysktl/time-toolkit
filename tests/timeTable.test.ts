@@ -16,6 +16,10 @@ afterEach(() => {
 
 const img = () => el.shadowRoot!.querySelector('img')!;
 
+// The dial angle accumulates, so compare it modulo one full turn.
+const angle = () => Number(/rotate\((-?[\d.]+)deg\)/.exec(img().style.transform)![1]);
+const dialAt = () => `rotate(${angle() % 360}deg)`;
+
 const setHour = async (hour: number) => {
   el.currentHour = hour;
   await el.updateComplete;
@@ -44,15 +48,24 @@ test.each(expectedByHour.map((transform, hour) => ({ hour, transform })))(
   'hour $hour → $transform',
   async ({ hour, transform }) => {
     await setHour(hour);
-    expect(img().style.transform).toBe(transform);
+    expect(dialAt()).toBe(transform);
   },
 );
 
 test('updates the rotation when the hour changes', async () => {
   await setHour(8);
-  expect(img().style.transform).toBe(DAY);
+  expect(dialAt()).toBe(DAY);
   await setHour(17);
-  expect(img().style.transform).toBe(EVENING);
+  expect(dialAt()).toBe(EVENING);
+});
+
+test('turns clockwise by a quarter at every boundary through a full day', async () => {
+  const angles: number[] = [];
+  for (const hour of [6, 7, 10, 16, 19, 23, 0, 7]) {
+    await setHour(hour);
+    angles.push(angle());
+  }
+  expect(angles).toEqual([270, 360, 450, 540, 630, 630, 630, 720]);
 });
 
 test('renders the dial image with a size and alt text', () => {
