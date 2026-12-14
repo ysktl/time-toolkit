@@ -46,7 +46,8 @@ export class TimeTable extends LitElement {
       width: 100%;
     }
     img {
-      transition: transform 0.6s ease-in-out;
+      /* Overshoots to ~120° of each 90° turn, then settles back. */
+      transition: transform 1s cubic-bezier(0.45, 2.22, 0.3, 1);
     }
     @media (prefers-reduced-motion: reduce) {
       img {
