@@ -11,35 +11,41 @@ beforeEach(async () => {
 });
 
 afterEach(() => {
-  document.body.removeChild(el);
+  el.remove();
 });
 
-test('hour 9 → "09"', async () => {
-  el.currentHour = 9;
+const render = async (hour: number) => {
+  el.currentHour = hour;
   await el.updateComplete;
-  expect(el.shadowRoot!.querySelector('.hour-about')!.textContent).toBe('09');
+  const root = el.shadowRoot!;
+  return {
+    label: root.querySelector('.hour-label')!.textContent,
+    hour: root.querySelector('.hour-about')!.textContent,
+  };
+};
+
+test.each([
+  { input: 0, label: 'AM', hour: '00' },
+  { input: 1, label: 'AM', hour: '01' },
+  { input: 9, label: 'AM', hour: '09' },
+  { input: 11, label: 'AM', hour: '11' },
+  { input: 12, label: 'PM', hour: '00' },
+  { input: 13, label: 'PM', hour: '01' },
+  { input: 16, label: 'PM', hour: '04' },
+  { input: 19, label: 'PM', hour: '07' },
+  { input: 23, label: 'PM', hour: '11' },
+])('hour $input → $label $hour', async ({ input, label, hour }) => {
+  expect(await render(input)).toEqual({ label, hour });
 });
 
-test('hour 13 → "01" (12h mod)', async () => {
-  el.currentHour = 13;
-  await el.updateComplete;
-  expect(el.shadowRoot!.querySelector('.hour-about')!.textContent).toBe('01');
+test('defaults to AM 00', () => {
+  const root = el.shadowRoot!;
+  expect(root.querySelector('.hour-label')!.textContent).toBe('AM');
+  expect(root.querySelector('.hour-about')!.textContent).toBe('00');
 });
 
-test('hour 0 → "00"', async () => {
-  el.currentHour = 0;
+test('reflects the currentHour attribute', async () => {
+  el.setAttribute('currenthour', '15');
   await el.updateComplete;
-  expect(el.shadowRoot!.querySelector('.hour-about')!.textContent).toBe('00');
-});
-
-test('hour 11 → AM label', async () => {
-  el.currentHour = 11;
-  await el.updateComplete;
-  expect(el.shadowRoot!.querySelector('.hour-label')!.textContent).toBe('AM');
-});
-
-test('hour 12 → PM label', async () => {
-  el.currentHour = 12;
-  await el.updateComplete;
-  expect(el.shadowRoot!.querySelector('.hour-label')!.textContent).toBe('PM');
+  expect(el.currentHour).toBe(15);
 });
