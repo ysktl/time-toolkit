@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          lfs: true
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v6.1.1
+
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - name: Restore Rsbuild build cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: node_modules/.cache
+          key: rsbuild-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'rsbuild.config.ts', '.storybook/**') }}-${{ hashFiles('src/**', 'assets/**') }}
+          restore-keys: |
+            rsbuild-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'rsbuild.config.ts', '.storybook/**') }}-
+            rsbuild-${{ runner.os }}-
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm run lint
+
+      - run: pnpm run typecheck
+
+      - run: pnpm run test
+
+      - run: pnpm run build
+
+      - run: pnpm run build-storybook
+
+  actions-lock:
+    name: Verify actions lockfile
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: github/gh-actions-lock@verify/v0.5.1
