@@ -19,6 +19,13 @@ export class TimeToolkit extends LitElement {
       width: 250px;
       height: 120px;
     }
+    /* Pin the dial to the top-left corner of the rectangle, above the section. */
+    time-table {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
     .time-toolkit-section {
       display: grid;
       grid-template-rows: 1fr 1fr;
