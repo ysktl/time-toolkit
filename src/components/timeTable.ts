@@ -1,7 +1,6 @@
 import { LitElement, html, css } from "lit";
 import { customElement, property } from "lit/decorators.js";
 import type { PropertyValues } from "lit";
-import { classMap } from "lit/directives/class-map.js";
 import { styleMap } from "lit/directives/style-map.js";
 import timeTableImage from "../../assets/timetable_250.svg";
 
@@ -56,15 +55,19 @@ const swingKeyframes = (from: number, to: number): Keyframe[] => [
 @customElement("time-table")
 export class TimeTable extends LitElement {
   static override styles = css`
+    /* A 125px box whose top-left corner is the dial's centre. Only the
+       bottom-right quarter of the dial shows; the rest is clipped. */
     :host {
-      display: inline-block;
+      display: block;
+      position: relative;
+      width: 125px;
+      height: 125px;
+      overflow: hidden;
     }
-    .time-table-style {
-      display: inline-block;
+    img {
       position: absolute;
       top: -125px;
       left: -125px;
-      width: 100%;
     }
   `;
 
@@ -103,15 +106,13 @@ export class TimeTable extends LitElement {
     const imgStyle = { transform: `rotate(${this.rotation}deg)` };
 
     return html`
-      <i class=${classMap({ "time-table-style": true })}>
-        <img
-          src=${timeTableImage}
-          width="250"
-          height="250"
-          alt="time table"
-          style=${styleMap(imgStyle)}
-        />
-      </i>
+      <img
+        src=${timeTableImage}
+        width="250"
+        height="250"
+        alt="time table"
+        style=${styleMap(imgStyle)}
+      />
     `;
   }
 }
