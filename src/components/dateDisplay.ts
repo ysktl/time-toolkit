@@ -45,3 +45,9 @@ export class DateDisplay extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    "date-display": DateDisplay;
+  }
+}

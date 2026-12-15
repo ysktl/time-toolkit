@@ -1,8 +1,34 @@
 {
-  "name": "time-toolkit",
-  "version": "1.0.0",
-  "private": true,
+  "name": "@ysktl/time-toolkit",
+  "version": "0.1.0",
+  "description": "A clock web component built with Lit: a dial that turns with the time of day, plus hour and date displays.",
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "lit",
+    "clock",
+    "time"
+  ],
+  "homepage": "https://ysktl.github.io/time-toolkit/",
+  "bugs": "https://github.com/ysktl/time-toolkit/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ysktl/time-toolkit.git"
+  },
+  "license": "BSD-2-Clause",
+  "author": "ysktl",
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    }
+  },
+  "module": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "files": [
+    "lib"
+  ],
   "scripts": {
     "build": "rsbuild build",
     "build:pages": "rsbuild build && storybook build --quiet -o dist/storybook",
@@ -14,13 +40,16 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "typecheck": "tsc -p tsconfig.json && tsc -p tests/tsconfig.json",
-    "screenshots": "storybook build --quiet && node scripts/screenshots.ts"
+    "screenshots": "storybook build --quiet && node scripts/screenshots.ts",
+    "build:lib": "rslib build",
+    "prepack": "rslib build"
   },
   "dependencies": {
     "lit": "^3.3.3"
   },
   "devDependencies": {
     "@rsbuild/core": "^2.2.1",
+    "@rslib/core": "^1.1.2",
     "@rslint/core": "^0.8.0",
     "@rstest/adapter-rsbuild": "^0.11.9",
     "@rstest/core": "^0.11.9",
@@ -34,5 +63,8 @@
     "storybook-web-components-rsbuild": "^3.4.2",
     "typescript": "^6.0.3"
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.26.0",
+  "publishConfig": {
+    "access": "public"
+  }
 }

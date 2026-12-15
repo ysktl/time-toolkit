@@ -14,6 +14,8 @@ export default defineConfig({
     buildCache: true,
   },
   source: {
+    // src/index.ts is the npm package entry; the demo page has its own.
+    entry: { index: "./src/demoPage.ts" },
     decorators: {
       version: "legacy",
     },

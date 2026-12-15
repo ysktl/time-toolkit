@@ -17,3 +17,6 @@ dist/
 
 *storybook.log
 storybook-static
+
+# Library build
+lib/

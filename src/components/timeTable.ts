@@ -115,3 +115,9 @@ export class TimeTable extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    "time-table": TimeTable;
+  }
+}
