@@ -32,6 +32,27 @@ export const rotateModeAt = (hour: number): RotateMode =>
   rotationRules.find((rule) => rule.startHour <= hour)?.rotateMode ??
   RotateMode.NIGHT;
 
+/** Time for the dial to turn from its old angle to the first overshoot. */
+const TURN_MS = 350;
+/** Time for each half swing between two peaks. */
+const SWING_MS = 170;
+/**
+ * Peaks of the swing, in degrees past the target. The dial overshoots to ~100°
+ * of a 90° turn, then sways back and forth with a shrinking arc until it stops.
+ */
+const SWING_PEAKS = [10, -6, 3.5, -2, 1, 0];
+const SWING_DURATION_MS = TURN_MS + (SWING_PEAKS.length - 1) * SWING_MS;
+
+/** Keyframes for one turn from `from` to `to` degrees, ending in the swing. */
+const swingKeyframes = (from: number, to: number): Keyframe[] => [
+  { transform: `rotate(${from}deg)`, easing: "ease-in" },
+  ...SWING_PEAKS.map((peak, i) => ({
+    transform: `rotate(${to + peak}deg)`,
+    offset: (TURN_MS + i * SWING_MS) / SWING_DURATION_MS,
+    easing: "ease-in-out",
+  })),
+];
+
 @customElement("time-table")
 export class TimeTable extends LitElement {
   static override styles = css`
@@ -45,15 +66,6 @@ export class TimeTable extends LitElement {
       left: -125px;
       width: 100%;
     }
-    img {
-      /* Overshoots to ~120° of each 90° turn, then settles back. */
-      transition: transform 1s cubic-bezier(0.45, 2.22, 0.3, 1);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      img {
-        transition: none;
-      }
-    }
   `;
 
   @property({ type: Number }) currentHour = 0;
@@ -63,14 +75,28 @@ export class TimeTable extends LitElement {
    * always turns the dial clockwise (NIGHT → DAY goes 270° → 360°, not back to 0°).
    */
   private rotation?: number;
+  private previousRotation?: number;
+  private swing?: Animation;
 
   override willUpdate(changed: PropertyValues<this>) {
     if (!changed.has("currentHour")) return;
     const target = rotateModeAt(this.currentHour) * 90;
+    this.previousRotation = this.rotation;
     this.rotation =
       this.rotation === undefined
         ? target
         : this.rotation + ((((target - this.rotation) % 360) + 360) % 360);
+  }
+
+  override updated(changed: PropertyValues<this>) {
+    const from = this.previousRotation;
+    const to = this.rotation;
+    if (!changed.has("currentHour") || from === undefined || to === undefined || from === to) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    this.swing?.cancel();
+    this.swing = this.renderRoot
+      .querySelector("img")
+      ?.animate(swingKeyframes(from, to), SWING_DURATION_MS);
   }
 
   override render() {
