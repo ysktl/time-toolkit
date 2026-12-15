@@ -46,3 +46,9 @@ export class HourDisplay extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    "hour-display": HourDisplay;
+  }
+}

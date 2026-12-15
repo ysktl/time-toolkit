@@ -71,3 +71,9 @@ export class TimeToolkit extends LitElement {
     `;
   }
 }
+
+declare global {
+  interface HTMLElementTagNameMap {
+    "time-toolkit": TimeToolkit;
+  }
+}

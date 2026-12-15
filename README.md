@@ -33,12 +33,16 @@ The screenshots below come from the Storybook stories; regenerate them with `pnp
 
 ## Usage
 
-Import the entry module once, then place the element anywhere in your HTML.
+```sh
+npm install @ysktl/time-toolkit
+```
+
+Import the package once, then place the element anywhere in your HTML.
 The component reads the current time itself and refreshes at the start of every minute.
 When the hour crosses a boundary in the table above, the dial turns clockwise by a quarter.
 
 ```ts
-import "time-toolkit/src/timeToolkit";
+import "@ysktl/time-toolkit";
 ```
 
 ```html
@@ -62,7 +66,8 @@ pnpm run storybook  # component catalog
 pnpm run lint
 pnpm run typecheck
 pnpm run test
-pnpm run build
+pnpm run build      # demo page
+pnpm run build:lib  # npm package into lib/
 pnpm run build:pages  # demo + Storybook, as deployed to GitHub Pages
 ```
 
