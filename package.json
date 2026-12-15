@@ -1,6 +1,6 @@
 {
   "name": "@ysktl/time-toolkit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A clock web component built with Lit: a dial that turns with the time of day, plus hour and date displays.",
   "keywords": [
     "web-components",
