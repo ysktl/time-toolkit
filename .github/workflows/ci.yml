@@ -47,8 +47,9 @@ jobs:
 
       - run: pnpm run test
 
-      # The npm package build: lib/index.js plus its type declarations.
-      - run: pnpm run build:lib
+      # Pack the library and test it from a fresh consumer project.
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm run test:package
 
       # Builds the demo into dist/ and Storybook into dist/storybook/.
       - run: pnpm run build:pages

@@ -36,6 +36,7 @@
     "lint": "rslint",
     "preview": "rsbuild preview",
     "test": "rstest",
+    "test:package": "node scripts/package-smoke.mjs",
     "test:watch": "rstest --watch",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",

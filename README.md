@@ -71,6 +71,10 @@ pnpm run build:lib  # npm package into lib/
 pnpm run build:pages  # demo + Storybook, as deployed to GitHub Pages
 ```
 
+To smoke-test the distributable package, run `pnpm exec playwright install chromium` once,
+then `pnpm run test:package`. It packs and installs the tarball in a temporary
+consumer, checks TypeScript declarations, and renders the clock in Chromium. It does not publish.
+
 CI pins every GitHub Action in `.github/workflows/actions.lock`.
 After you change a workflow, run `gh actions-lock` (install it with
 `gh extension install github/gh-actions-lock`) and commit the updated lockfile.
