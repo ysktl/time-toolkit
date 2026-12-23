@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -24,11 +24,17 @@ function npm(args, cwd, env = process.env) {
 }
 
 try {
-  // Exercise the same prepack lifecycle as npm publish, without publishing.
-  npm(["pack", "--foreground-scripts"], repo, {
-    ...process.env,
-    npm_config_pack_destination: consumer,
-  });
+  // In release CI, test the already-packed archive rather than rebuilding it.
+  // Copy to a fixed, shell-safe name for the fresh consumer (including Windows).
+  if (process.env.PACKAGE_SMOKE_TARBALL !== undefined) {
+    await copyFile(process.env.PACKAGE_SMOKE_TARBALL, join(consumer, "package.tgz"));
+  } else {
+    // Local standalone smoke test: exercise prepack without publishing.
+    npm(["pack", "--foreground-scripts"], repo, {
+      ...process.env,
+      npm_config_pack_destination: consumer,
+    });
+  }
   const tarballs = (await readdir(consumer)).filter((file) => file.endsWith(".tgz"));
   assert.equal(tarballs.length, 1, "npm pack must produce exactly one tarball");
   const [tarball] = tarballs;

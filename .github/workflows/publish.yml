@@ -53,5 +53,13 @@ jobs:
 
       - run: pnpm run test
 
-      # prepack builds lib/ with Rslib; trusted publishing adds provenance automatically.
-      - run: npm publish
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Pack and smoke-test the exact release archive
+        id: package
+        run: bash scripts/prepare-release-package.sh
+
+      # Trusted publishing adds provenance automatically. Do not rebuild the tested archive.
+      - name: Publish tested archive
+        env:
+          TARBALL: ${{ steps.package.outputs.tarball }}
+        run: npm publish "$TARBALL" --ignore-scripts

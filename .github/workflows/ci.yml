@@ -49,7 +49,8 @@ jobs:
 
       # Pack the library and test it from a fresh consumer project.
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm run test:package
+      - run: node --test scripts/package-smoke-regression.mjs
+      - run: bash scripts/prepare-release-package.sh
 
       # Builds the demo into dist/ and Storybook into dist/storybook/.
       - run: pnpm run build:pages
