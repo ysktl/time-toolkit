@@ -74,6 +74,9 @@ pnpm run build:pages  # demo + Storybook, as deployed to GitHub Pages
 To smoke-test the distributable package, run `pnpm exec playwright install chromium` once,
 then `pnpm run test:package`. It packs and installs the tarball in a temporary
 consumer, checks TypeScript declarations, and renders the clock in Chromium. It does not publish.
+CI and the release workflow both use `bash scripts/prepare-release-package.sh`
+(on Linux), which packs once, tests that archive, and checks its SHA-256 after
+the test. The release workflow publishes that exact archive only after the gate passes.
 
 CI pins every GitHub Action in `.github/workflows/actions.lock`.
 After you change a workflow, run `gh actions-lock` (install it with
